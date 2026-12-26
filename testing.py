@@ -4,8 +4,6 @@ import torch_directml
 from data_fetch import load_mnist_for_sgd
 from pathlib import Path
 
-# Hyperparameters
-embedding_d = 784   # Dimension of the embedding space
 
 std = 0.3           # The standard deviation for the noise added to the data (0.0 or 0.3 to redo the experiment)
 hardware = 'cpu'    # On which hardware (cpu or gpu) should the computation in pytorch take place

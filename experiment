@@ -1,12 +1,12 @@
 The optimal autoencoder hyperparameters (p and beta) in the Bernoulli KL Divergence sparsity penalty term where first chosen by averaging classification accuracies of
-10 different classifiers (MLPs) per each learned embedding (the classifier was trained with the embeddings). 
+10 different classifiers (MLPs) per each learned embedding (the classifiers were trained with the embeddings). 
 
 Then, 10 classifiers (MLPs) with 30 hidden-layer neurons, mini-batch size = 32, eta = 1.0, epochs = 15, were trained on the optimal embeddings, and their test accuracies 
 averaged. 
 
 10 additional classifiers were then trained with the same hyperparameters, but with normalized data (no encoder used), and their test accuracies averaged. 
 
-The results can be reproduced by running testing.py by commenting out one of the  torch.Generator manual seed 42; can be set in data_fetch.py.
+The results can be reproduced by running testing.py. The random seed used in torch.Generator was 42; can be set in data_fetch.py.
 
 With embeddings:
 STD = 0; 10-average classification accuracy 0.89578

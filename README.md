@@ -1,3 +1,5 @@
+Description of the experiment regarding the learned representation that improved noise-robustness is in "experiment".
+
 Here are the different neural network architectures and supervised training algorithms used in my experiments on classification of MNIST handwritten digits. Everything except for the data fetching algorithm is self-implemented from scratch. The main focus of these projects was to learn the practical implementation of optimization algorithms and machine learning concepts, as well as to experiment with how learned representations could improve performance on image recognition tasks. 
 
 "network_supervised.py" is a standard training algorithm for an MLP, designed for raw pixel data. This functions as a baseline model for classification accuracy. It is trained with mini-batch SGD with MSE as the loss function without any regularizer terms.

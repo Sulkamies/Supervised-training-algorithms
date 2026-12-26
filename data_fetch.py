@@ -22,8 +22,11 @@ def load_mnist_for_sgd(cache_path, std, device):
 
         torch.save({'train': (X_train, Y_train), 'test': (X_test, Y_test)}, cache_path)
 
-    # Generate noise on CPU (~2 ms) before moving tensors to GPU
-    X_test = X_test + torch.abs(torch.normal(mean=0.0, std=std, size=X_test.shape))
+    # Generate noise on CPU before moving tensors to GPU
+    g = torch.Generator(device="cpu").manual_seed(42)  
+    X_test = X_test + torch.abs(
+        torch.normal(mean=0.0, std=std, size=X_test.shape, generator=g)
+    )
 
     print(f"Transferring tensors to {device}...", flush=True)
     X_train_gpu, Y_train_gpu = X_train.to(device), Y_train.to(device)
@@ -31,6 +34,7 @@ def load_mnist_for_sgd(cache_path, std, device):
     print("Data ready.", flush=True)
 
     return (X_train_gpu, Y_train_gpu), (X_test_gpu, Y_test_gpu)
+
 
 
 

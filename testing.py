@@ -5,7 +5,6 @@ from data_fetch import load_mnist_for_sgd
 from pathlib import Path
 
 # Hyperparameters
-mbs = 32          # Mini-batch size
 embedding_d = 784   # Dimension of the embedding space
 
 std = 0.3           # The standard deviation for the noise added to the data (0.0 or 0.3 to redo the experiment)
